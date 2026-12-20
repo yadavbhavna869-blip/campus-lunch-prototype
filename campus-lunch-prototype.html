@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Lunch: pre-book with your college</title>
+<meta name="claude:search" content="Prototype of a Swiggy-style Campus Lunch pre-booking feature. A student picks a lunch slot at their college, chooses food, and pre-books. The fee drops from 5% to 3% and a 10% discount unlocks as more students from the same college book the same slot. Looks like a food delivery app in orange and charcoal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1c1b1a;--mute:#6f6a64;--line:#e6e1da;--acc:#fc8019;--accsoft:#fff1e4;--good:#14804f;--goodsoft:#e3f5ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151413;--card:#201f1d;--ink:#f3f0ec;--mute:#a39d95;--line:#33302c;--accsoft:#3a2a1a;--goodsoft:#16301f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151413;--card:#201f1d;--ink:#f3f0ec;--mute:#a39d95;--line:#33302c;--accsoft:#3a2a1a;--goodsoft:#16301f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;line-height:1.45}
+#app{max-width:440px;margin:0 auto;min-height:100vh;padding:20px 16px 120px}
+h1{font-size:26px;font-weight:800;margin:4px 0 2px;letter-spacing:-.5px}
+h2{font-size:17px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.back{background:none;border:0;color:var(--mute);font:inherit;padding:4px 0;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.slot{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.slot:hover,.slot:focus-visible{border-color:var(--acc);outline:none}
+.slot b{font-size:20px}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--accsoft);color:var(--acc)}
+.pill.g{background:var(--goodsoft);color:var(--good)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item b{display:block}.item span{color:var(--mute);font-size:13px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-size:18px;font-weight:600;cursor:pointer}
+.step button:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.cta{display:block;width:100%;max-width:408px;margin:0 auto;border:0;border-radius:12px;background:var(--acc);color:#fff;font:inherit;font-weight:800;font-size:16px;padding:14px;cursor:pointer}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+.meter.full i{background:var(--good)}
+.nudge{font-size:14px;margin:0}
+.tot span:first-child{color:var(--mute)}
+.tot{padding:3px 0}.tot.big{font-weight:800;font-size:18px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.save{color:var(--good)}
+.demo{border:1px dashed var(--mute);border-radius:12px;padding:12px;margin-top:18px;font-size:13px;color:var(--mute)}
+.demo input{width:100%;accent-color:var(--acc)}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--goodsoft);color:var(--good);display:grid;place-items:center;font-size:34px;margin:30px auto 10px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ok{animation:none}.meter i{transition:none}}
+.c{text-align:center}
+.small{font-size:12px;color:var(--mute);margin-top:18px}
+.gl{overflow-x:auto}
+.mcp{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:16px;font-size:13px;background:var(--card)}
+.mcp div{padding:6px 0;border-top:1px solid var(--line)}
+.mcp b{display:block;margin-bottom:4px}
+.mcp code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--goodsoft);color:var(--good)}
+.tag.p{background:var(--accsoft);color:var(--acc)}
+.mcp .note{display:block;color:var(--mute);margin-top:8px;font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px 14px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.kv:first-child{border-top:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var MENU=[{id:1,n:'Veg thali',d:'Dal, sabzi, 3 roti, rice',p:120},{id:2,n:'Paneer wrap',d:'With mint chutney',p:99},{id:3,n:'Chicken biryani',d:'Half plate, raita',p:149},{id:4,n:'Poha and chai',d:'Light lunch',p:55},{id:5,n:'Cold coffee',d:'Large',p:70}];
+var SLOTS={'1:35 pm':9};
+var S={step:0,slot:null,extra:0,cart:{},demo:null,id:''};
+function others(){return S.demo!==null?S.demo:SLOTS[S.slot]+S.extra}
+function tier(n){return n>=15?{fee:.03,off:.10,name:'15+ orders'}:n>=6?{fee:.04,off:0,name:'6 to 14 orders'}:{fee:.05,off:0,name:'1 to 5 orders'}}
+function sub(){return MENU.reduce(function(s,m){return s+(S.cart[m.id]||0)*m.p},0)}
+function cnt(){return MENU.reduce(function(s,m){return s+(S.cart[m.id]||0)},0)}
+function rs(x){return '₹'+(Math.round(x*100)/100).toLocaleString('en-IN',{minimumFractionDigits:x%1?2:0})}
+function nudge(n){
+  if(n>=15)return '<span class="save">Unlocked: 3% fee and 10% off for everyone in this slot.</span>';
+  var need=15-n,t=n>=6?'3% fee and 10% off':'a lower fee';
+  return (n>=6?need:6-n)+' more '+((n>=6?need:6-n)===1?'student':'students')+' from SISTec and the fee drops'+(n>=6?' to 3% with 10% off':' to 4%')+'.';
+}
+function meter(n){return '<div class="meter'+(n>=15?' full':'')+'"><i style="width:'+Math.min(100,n/15*100)+'%"></i></div>'}
+function tabs(){var V=S.view||'student',t=[['student','Student'],['kitchen','Kitchen'],['rider','Rider'],['swiggy','Swiggy']];return '<div class="tabs" role="tablist">'+t.map(function(x){return '<button role="tab" aria-selected="'+(V===x[0])+'" class="'+(V===x[0]?'on':'')+'" data-a="view" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function nn(){return S.demo!==null?S.demo:SLOTS['1:35 pm']+(S.step===3?1:0)}
+function sld(n){return '<div class="demo">Students booked in the 1:35 pm slot: <b>'+n+'</b><input type="range" min="1" max="30" value="'+n+'" id="sl" aria-label="Students booked in this slot"></div>'}
+function bindSl(){var sl=document.getElementById('sl');if(sl)sl.oninput=function(){var y=window.scrollY;S.demo=+sl.value;render();window.scrollTo(0,y);document.getElementById('sl').focus()}}
+function ops(){
+  var V=S.view,n=nn(),t=tier(n),T=tm('1:35 pm'),h='';
+  if(V==='kitchen'){
+    var it=[['Veg thali',.4],['Paneer wrap',.25],['Chicken biryani',.2],['Poha and chai',.15]];
+    h+='<h1>Partner kitchen</h1><p class="sub">1:35 pm batch for SISTec. Sample data.</p><div class="card"><div class="kv"><span>Orders locked at 10:30 am</span><b>'+n+'</b></div><div class="kv"><span>Start cooking (alert sent)</span><b>'+fm(T-45)+'</b></div><div class="kv"><span>Packed in insulated bags</span><b>'+fm(T-20)+'</b></div><div class="kv"><span>Rider pickup</span><b>'+fm(T-20)+'</b></div></div><h2>Prep list</h2><div class="card">'+it.map(function(x){return '<div class="kv"><span>'+x[0]+'</span><b>'+Math.round(n*x[1])+'</b></div>'}).join('')+'</div><p class="small">Guaranteed volume is why we expect kitchens to fund the 10% group discount. To be confirmed with kitchens in the pilot.</p>'+sld(n);
+  }else if(V==='rider'){
+    h+='<h1>Delivery partner</h1><p class="sub">One trip for the whole slot. Sample data.</p><div class="card"><div class="kv"><span>Orders in this trip</span><b>'+n+'</b></div><div class="kv"><span>Pickup</span><b>Partner kitchen, '+fm(T-20)+'</b></div><div class="kv"><span>Drop</span><b>SISTec main gate, '+fm(T)+'</b></div><div class="kv"><span>Instead of</span><b>'+n+' separate 7.5 km trips</b></div></div><p class="small">One batch known in advance is easier to accept than a single far order. We expect fewer rejections. To be tested in the pilot.</p>'+sld(n);
+  }else{
+    var cost=70.8/Math.max(1,n),v=n<5?'Low volume: the trip cost per order is high. This is why the pilot starts with one slot to gather demand.':n<15?'Volume is building: cost per order keeps falling.':'15+ orders: trip cost per order is small and the group discount unlocks.';
+    h+='<h1>Swiggy view</h1><p class="sub">Illustrative. Trip cost uses the Rs 70.80 delivery fee of our test order as a proxy; Rs 140 average order is an assumption.</p><div class="card"><div class="kv"><span>Orders in the slot</span><b>'+n+'</b></div><div class="kv"><span>Pre-booking fee tier</span><b>'+Math.round(t.fee*100)+'%'+(t.off?' + 10% off':'')+'</b></div><div class="kv"><span>Trip cost per order</span><b>'+rs(cost)+'</b></div><div class="kv"><span>Fee earned per order</span><b>'+rs(140*t.fee)+'</b></div><div class="kv"><span>Group discount (kitchen-funded)</span><b>'+rs(140*t.off)+'</b></div></div><p class="nudge" style="margin-top:10px">'+v+'</p>'+sld(n);
+  }
+  return h;
+}
+function tm(s){var p=s.split(' '),a=p[0].split(':');return (+a[0]%12+(p[1]==='pm'?12:0))*60+ +a[1]}
+function fm(x){var h=Math.floor(x/60)%24,m=x%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap}
+function mcpBox(s){
+  var real={1:[['get_addresses','College address loaded'],['search_restaurants','Kitchens near campus (sample data)'],['get_restaurant_menu','Menu loaded']],2:[['update_food_cart',cnt()+' items added'],['get_food_cart','Bill with fees'],['apply_food_coupon','Group offer at 15+ orders (proposed campaign)']],3:[['get_payment_options','UPI ready'],['place_food_order','Not run in this demo, it would place a real order'],['get_food_delivery_status','Rider ETA to the gate']]}[s];
+  var prop={1:[],2:[['campus_slot_batch','Counts SISTec orders in this slot']],3:[['jit_prep_alert','Tells the kitchen when to start cooking']]}[s];
+  var h='<div class="mcp"><b>Swiggy Food MCP calls (simulated)</b>';
+  real.forEach(function(r){h+='<div><code>'+r[0]+'()</code> <span class="tag">real tool</span><br>'+r[1]+'</div>'});
+  prop.forEach(function(r){h+='<div><code>'+r[0]+'()</code> <span class="tag p">proposed</span><br>'+r[1]+'</div>'});
+  return h+'<span class="note">Real tool names are from Swiggy’s Food MCP reference. Proposed tools do not exist yet; Swiggy would build them.</span></div>';
+}
+function render(){
+  var a=document.getElementById('app'),h=tabs();if((S.view||'student')!=='student'){a.innerHTML=h+ops();bindSl();window.scrollTo(0,0);return}
+  if(S.step===0){
+    h+='<h1>Campus Lunch</h1><p class="sub">SISTec, Ratibad, Bhopal. Pick a lunch slot and pre-book. Swiggy brings every order from the college in one trip.</p>';
+    Object.keys(SLOTS).forEach(function(k){
+      var n=SLOTS[k],t=tier(n+1);
+      h+='<button class="card slot" data-a="slot" data-v="'+k+'"><span><b>'+k+'</b><br><span class="sub" style="margin:0">'+n+' students booked</span></span><span class="pill'+(n>=14?' g':'')+'">'+(n>=14?'Discount slot':'Fee '+Math.round(t.fee*100)+'%')+'</span></button>';
+    });
+    h+='<p class="small">Delivery point: college main gate. Even one order is delivered. Prototype with sample menu data; the live menu would come from Swiggy MCP.</p>';
+  }
+  if(S.step===1){
+    h+='<button class="back" data-a="to" data-v="0">‹ Change slot</button><h1>'+S.slot+' lunch</h1><p class="sub">'+SLOTS[S.slot]+' students from SISTec already booked.</p>';
+    MENU.forEach(function(m){
+      var q=S.cart[m.id]||0;
+      h+='<div class="card row"><div class="item"><b>'+m.n+'</b><span>'+m.d+'</span><br><b>'+rs(m.p)+'</b></div><div class="step"><button data-a="dec" data-v="'+m.id+'" aria-label="Remove one '+m.n+'">−</button><b>'+q+'</b><button data-a="inc" data-v="'+m.id+'" aria-label="Add one '+m.n+'">+</button></div></div>';
+    });
+    h+=mcpBox(1);h+='<div class="bar"><button class="cta" data-a="to" data-v="2"'+(cnt()?'':' disabled')+'>'+(cnt()?'Review pre-booking · '+rs(sub()):'Add something to continue')+'</button></div>';
+  }
+  if(S.step===2){
+    var n=others()+1,t=tier(n),s=sub(),f=s*t.fee,d=s*t.off;
+    h+='<button class="back" data-a="to" data-v="1">‹ Edit items</button><h1>Your pre-booking</h1><p class="sub">'+S.slot+' · pickup at main gate</p>';
+    h+='<div class="card"><div class="row"><b>'+n+' students in this slot</b><span class="pill'+(n>=15?' g':'')+'">'+t.name+'</span></div>'+meter(n)+'<p class="nudge">'+nudge(n)+'</p></div>';
+    h+='<div class="card">';
+    MENU.forEach(function(m){if(S.cart[m.id])h+='<div class="row tot"><span>'+S.cart[m.id]+' × '+m.n+'</span><span>'+rs(S.cart[m.id]*m.p)+'</span></div>'});
+    h+='<div class="row tot"><span>Pre-booking fee ('+Math.round(t.fee*100)+'%)</span><span>'+rs(f)+'</span></div>';
+    if(d)h+='<div class="row tot save"><span>Group discount (10%, kitchen-funded)</span><span>−'+rs(d)+'</span></div>';
+    h+='<div class="row tot big"><span style="color:inherit">To pay now</span><span>'+rs(s+f-d)+'</span></div></div>';
+    h+=mcpBox(2);h+='<div class="demo"><b>Demo control (for the video)</b><br>Students already booked in this slot: <b id="dv">'+others()+'</b><input type="range" min="0" max="30" value="'+others()+'" id="sl" aria-label="Students already booked"></div>';
+    h+='<div class="bar"><button class="cta" data-a="pay">Pay '+rs(s+f-d)+' and pre-book</button></div>';
+  }
+  if(S.step===3){
+    var n3=others()+1,t3=tier(n3);
+    h+='<div class="ok">✓</div><h1 class="c">You’re booked</h1><p class="sub c">Order '+S.id+' · '+S.slot+' · main gate</p>';
+    h+='<div class="card"><div class="row"><b>'+n3+' students in your slot</b><span class="pill'+(n3>=15?' g':'')+'">Fee '+Math.round(t3.fee*100)+'%'+(t3.off?' · 10% off':'')+'</span></div>'+meter(n3)+'<p class="nudge">'+nudge(n3)+'</p></div>';
+    var T=tm(S.slot);h+='<div class="card"><b>Hot at '+S.slot+'</b><div class="row tot"><span>Kitchen starts cooking</span><span>'+fm(T-45)+'</span></div><div class="row tot"><span>Rider leaves the kitchen</span><span>'+fm(T-20)+'</span></div><div class="row tot"><span>Food at the main gate</span><span>'+fm(T)+'</span></div><p class="nudge sub" style="margin:6px 0 0">Booking locks at 10:30 am. After that, your tier cannot drop if someone cancels. Times are planned values to test in the pilot.</p></div>';h+=mcpBox(3);
+    h+='<div class="bar"><button class="cta" data-a="share">Invite a friend to this slot</button></div>';
+    h+='<p class="small c"><button class="back" data-a="reset">Start a new booking</button></p>';
+  }
+  a.innerHTML=h;
+  var sl=document.getElementById('sl');
+  if(sl)sl.oninput=function(){var y=window.scrollY;S.demo=+sl.value;render();window.scrollTo(0,y);document.getElementById('sl').focus()};
+  window.scrollTo(0,0);
+}
+document.getElementById('app').addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a==='slot'){S.slot=v;S.step=1;S.demo=null;S.extra=0}
+  else if(a==='view')S.view=v;
+  else if(a==='to')S.step=+v;
+  else if(a==='inc')S.cart[v]=(S.cart[v]||0)+1;
+  else if(a==='dec')S.cart[v]=Math.max(0,(S.cart[v]||0)-1);
+  else if(a==='pay'){S.id='#CL'+Math.floor(1000+Math.random()*9000);S.step=3}
+  else if(a==='share'){S.demo=others()+1}
+  else if(a==='reset'){S={step:0,slot:null,extra:0,cart:{},demo:null,id:''}}
+  var y=window.scrollY;render();if(a==='inc'||a==='dec')window.scrollTo(0,y);
+});
+render();
+</script>
+</body>
+</html>
