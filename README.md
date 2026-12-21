@@ -24,6 +24,7 @@ Students at a college pre-book lunch for a fixed slot (for example 1:35 pm) in t
 
 1. Download `index.html`.
 2. Open it in any browser.
+3. Also USE the  Live Link*
 
 ## Notes and limits
 
