@@ -29,7 +29,7 @@ Students at a college pre-book lunch for a fixed slot (for example 1:35 pm) in t
 
 - All data is sample data. MCP calls are **simulated**; no real order is placed and no Swiggy account is used.
 - Numbers on the Swiggy tab are illustrative. Trip cost uses the Rs 70.80 delivery fee of one real test order as a proxy, and Rs 140 average order value is an assumption.
-- Built with plain HTML, CSS and JavaScript.
+- Built with plain HTML, CSS and Java Script.
 
 ## Team
 
