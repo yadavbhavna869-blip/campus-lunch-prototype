@@ -2,7 +2,7 @@
 
 A simulated prototype for Swiggy's Food for Thought Challenge 2.0. It is a single HTML file, no install needed.
 
-**Not for public sharing.** This was built for the competition submission. Please do not publish or showcase it without Swiggy's approval.
+Prototype Vedio Link :- https://drive.google.com/file/d/1thuD1cJOnJDrOO3ep1KPJMxUUaqIGJoX/view?usp=drivesdk
 
 ## The idea
 
@@ -33,4 +33,5 @@ Students at a college pre-book lunch for a fixed slot (for example 1:35 pm) in t
 
 ## Team
 
-Team name and members: add here.
+Team name:- SyntaX6
+Team Member :- Bhavna Yadav, Tanvi Vyas, Ashish Sahu, Aditya Lodhi
