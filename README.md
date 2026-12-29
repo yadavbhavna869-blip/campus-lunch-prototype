@@ -34,5 +34,5 @@ Students at a college pre-book lunch for a fixed slot (for example 1:35 pm) in t
 
 ## Team
 
-Team name:- SyntaX6
-Team Member :- Bhavna Yadav, Tanvi Vyas, Ashish Sahu, Aditya Lodhi
+- **Team name:- SyntaX6
+- **Team Member :- Bhavna Yadav, Tanvi Vyas, Ashish Sahu, Aditya Lodhi
